@@ -17,7 +17,7 @@ export default function Hero({ data }) {
   const findPanelBtnText = data?.findPanelBtnText || 'FIND YOUR PANEL';
   const findPanelBtnLink = data?.findPanelBtnLink || '#assessment-quiz';
 
-  // Build the 4 carousel slides (using custom slides from CMS if provided, or default 4 gallery images)
+  // Build dynamic carousel slides (using custom slides from CMS if provided, or default gallery images)
   const defaultImages = [
     resolveImageUrl(data?.bgImage) || data?.bgImage || '/assets/hero-bg.jpg',
     '/assets/about/story-panel.jpg',
@@ -30,7 +30,7 @@ export default function Hero({ data }) {
     : (Array.isArray(data?.images) && data.images.length > 0 ? data.images : null);
 
   const slides = rawSlides
-    ? rawSlides.slice(0, 4).map((s, idx) => ({
+    ? rawSlides.map((s, idx) => ({
         id: s?.id || idx + 1,
         image: resolveImageUrl(s?.image || s) || s?.image || s || defaultImages[idx % defaultImages.length],
         alt: s?.alt || `LUMA Hero Slide ${idx + 1}`,
@@ -107,7 +107,7 @@ export default function Hero({ data }) {
 
       {/* Carousel Pagination Dots (PSD Group 36, y=1724..1743) & Mouse Scroll Indicator (y=1801..1905) */}
       <div className="absolute bottom-4 sm:bottom-5 lg:bottom-[calc(9*var(--u))] left-1/2 -translate-x-1/2 flex flex-col items-center z-20 select-none">
-        {/* 4 Pagination Dots: 19x19px at 3840w, gap 10px at 3840w */}
+        {/* Dynamic Pagination Dots: 19x19px at 3840w, gap 10px at 3840w */}
         <div
           className="flex items-center gap-2 lg:gap-[calc(10*var(--u))] mb-2.5 sm:mb-3 lg:mb-[calc(58*var(--u))]"
           aria-label="Slide navigation"

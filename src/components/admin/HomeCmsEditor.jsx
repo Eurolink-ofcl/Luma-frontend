@@ -402,7 +402,7 @@ export default function HomeCmsEditor({ onOpenLivePage }) {
         { id: 3, image: '/assets/community-bg.jpg', label: 'Slide 3' },
         { id: 4, image: '/assets/about-chamber-perfect.jpg', label: 'Slide 4' },
       ];
-      const currentSlides = Array.isArray(currentHero.slides) && currentHero.slides.length >= 4
+      const currentSlides = Array.isArray(currentHero.slides) && currentHero.slides.length > 0
         ? [...currentHero.slides]
         : baseSlides;
 
@@ -418,6 +418,80 @@ export default function HomeCmsEditor({ onOpenLivePage }) {
           ...currentHero,
           bgImage: index === 0 ? imageUrl : (currentHero.bgImage || currentSlides[0]?.image),
           slides: currentSlides,
+        },
+      };
+    });
+  };
+
+  const addHeroSlide = () => {
+    setPageData((prev) => {
+      const currentHero = prev?.hero || {};
+      const baseSlides = [
+        { id: 1, image: currentHero.bgImage || '/assets/hero-bg.jpg', label: 'Slide 1 (Default / Primary)' },
+        { id: 2, image: '/assets/about/story-panel.jpg', label: 'Slide 2' },
+        { id: 3, image: '/assets/community-bg.jpg', label: 'Slide 3' },
+        { id: 4, image: '/assets/about-chamber-perfect.jpg', label: 'Slide 4' },
+      ];
+      const currentSlides = Array.isArray(currentHero.slides) && currentHero.slides.length > 0
+        ? [...currentHero.slides]
+        : baseSlides;
+
+      const nextNum = currentSlides.length + 1;
+      const defaultSlidePaths = [
+        '/assets/hero-bg.jpg',
+        '/assets/about/story-panel.jpg',
+        '/assets/community-bg.jpg',
+        '/assets/about-chamber-perfect.jpg',
+      ];
+      const fallbackImage = defaultSlidePaths[(nextNum - 1) % defaultSlidePaths.length];
+
+      currentSlides.push({
+        id: nextNum,
+        image: fallbackImage,
+        label: `Slide ${nextNum}`,
+      });
+
+      return {
+        ...prev,
+        hero: {
+          ...currentHero,
+          slides: currentSlides,
+        },
+      };
+    });
+  };
+
+  const removeHeroSlide = (index) => {
+    setPageData((prev) => {
+      const currentHero = prev?.hero || {};
+      const baseSlides = [
+        { id: 1, image: currentHero.bgImage || '/assets/hero-bg.jpg', label: 'Slide 1 (Default / Primary)' },
+        { id: 2, image: '/assets/about/story-panel.jpg', label: 'Slide 2' },
+        { id: 3, image: '/assets/community-bg.jpg', label: 'Slide 3' },
+        { id: 4, image: '/assets/about-chamber-perfect.jpg', label: 'Slide 4' },
+      ];
+      const currentSlides = Array.isArray(currentHero.slides) && currentHero.slides.length > 0
+        ? [...currentHero.slides]
+        : baseSlides;
+
+      if (currentSlides.length <= 1) {
+        return prev;
+      }
+
+      const filtered = currentSlides
+        .filter((_, idx) => idx !== index)
+        .map((slide, idx) => ({
+          ...slide,
+          id: idx + 1,
+          label: idx === 0 ? 'Slide 1 (Default / Primary)' : `Slide ${idx + 1}`,
+        }));
+
+      return {
+        ...prev,
+        hero: {
+          ...currentHero,
+          bgImage: filtered[0]?.image || currentHero.bgImage,
+          slides: filtered,
         },
       };
     });
@@ -1213,7 +1287,7 @@ export default function HomeCmsEditor({ onOpenLivePage }) {
               </div>
             </div>
 
-            {/* Hero Carousel Slides Manager (4 Carousel Slides) */}
+            {/* Hero Carousel Slides Manager (Dynamic Carousel Slides) */}
             {(() => {
               const defaultSlidePaths = [
                 '/assets/hero-bg.jpg',
@@ -1221,10 +1295,10 @@ export default function HomeCmsEditor({ onOpenLivePage }) {
                 '/assets/community-bg.jpg',
                 '/assets/about-chamber-perfect.jpg',
               ];
-              const heroSlides = Array.isArray(hero.slides) && hero.slides.length >= 4
-                ? hero.slides.slice(0, 4)
+              const heroSlides = Array.isArray(hero.slides) && hero.slides.length > 0
+                ? hero.slides
                 : [
-                    { id: 1, image: hero.slides?.[0]?.image || hero.bgImage || defaultSlidePaths[0], label: 'Slide 1 (Main Hero)' },
+                    { id: 1, image: hero.slides?.[0]?.image || hero.bgImage || defaultSlidePaths[0], label: 'Slide 1 (Default / Primary)' },
                     { id: 2, image: hero.slides?.[1]?.image || defaultSlidePaths[1], label: 'Slide 2' },
                     { id: 3, image: hero.slides?.[2]?.image || defaultSlidePaths[2], label: 'Slide 3' },
                     { id: 4, image: hero.slides?.[3]?.image || defaultSlidePaths[3], label: 'Slide 4' },
@@ -1235,15 +1309,24 @@ export default function HomeCmsEditor({ onOpenLivePage }) {
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-[#E2E8F0] gap-2">
                     <div>
                       <h4 className="text-[14px] font-bold text-[#1E293B] flex items-center gap-2">
-                        <span>🎞️</span> Hero Carousel Background Slides (4 Slides)
+                        <span>🎞️</span> Hero Carousel Background Slides ({heroSlides.length} Slides)
                       </h4>
                       <p className="text-[12px] text-[#64748B] mt-0.5">
-                        Manage the 4 background images corresponding to the 4 carousel dots in the homepage hero banner.
+                        Manage background images corresponding to the carousel navigation dots in the homepage hero banner.
                       </p>
                     </div>
-                    <span className="self-start sm:self-auto text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-rose-50 text-[#ED2024] border border-rose-200">
-                      4 Carousel Slides
-                    </span>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <span className="self-start sm:self-auto text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-rose-50 text-[#ED2024] border border-rose-200">
+                        {heroSlides.length} Carousel Slides
+                      </span>
+                      <button
+                        type="button"
+                        onClick={addHeroSlide}
+                        className="px-3.5 py-1.5 rounded-[8px] bg-[#ED2024] hover:bg-[#d61b1f] text-white text-[12px] font-semibold transition cursor-pointer shadow-xs flex items-center gap-1.5"
+                      >
+                        <span>+</span> Add Slide
+                      </button>
+                    </div>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
@@ -1261,16 +1344,28 @@ export default function HomeCmsEditor({ onOpenLivePage }) {
                               {sIdx === 0 ? 'Slide 1 (Default / Primary)' : `Slide ${sIdx + 1}`}
                             </span>
                           </div>
-                          <span className="text-[10px] px-2 py-0.5 rounded bg-gray-100 text-gray-600 font-mono">
-                            Dot {sIdx + 1}
-                          </span>
+                          <div className="flex items-center gap-2">
+                            <span className="text-[10px] px-2 py-0.5 rounded bg-gray-100 text-gray-600 font-mono">
+                              Dot {sIdx + 1}
+                            </span>
+                            {heroSlides.length > 1 && (
+                              <button
+                                type="button"
+                                onClick={() => removeHeroSlide(sIdx)}
+                                className="text-[11px] font-medium text-rose-600 hover:text-rose-800 hover:bg-rose-50 px-2 py-0.5 rounded transition cursor-pointer flex items-center gap-1"
+                                title="Remove this slide"
+                              >
+                                <span>✕</span> Remove
+                              </button>
+                            )}
+                          </div>
                         </div>
 
                         <ImageUploadField
                           label={`Slide ${sIdx + 1} Image`}
                           value={slide.image || ''}
                           onChange={(url) => updateHeroSlide(sIdx, url)}
-                          defaultPath={defaultSlidePaths[sIdx]}
+                          defaultPath={defaultSlidePaths[sIdx % defaultSlidePaths.length]}
                           helpText={`Upload image for Carousel Slide ${sIdx + 1}`}
                         />
                       </div>
