@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
+import { resolveImageUrl } from '../../config/api.js';
 
 const defaultStatCards = [
   { num: '2', unit: '', label: 'WAVE LENGTH USED' },
@@ -6,42 +7,10 @@ const defaultStatCards = [
   { num: '0', unit: '', label: 'UV EXPOSURE' },
 ];
 
-const DEFAULT_CLINICAL_VIDEO = 'https://www.youtube.com/watch?v=5YV_iKnzDRg';
-
-function getEmbedUrl(url) {
-  if (!url) return 'https://www.youtube.com/embed/5YV_iKnzDRg?autoplay=1&rel=0';
-  if (url.includes('youtube.com/embed/')) {
-    return `${url}${url.includes('?') ? '&' : '?'}autoplay=1&rel=0`;
-  }
-  if (url.includes('youtube.com/watch')) {
-    const match = url.match(/[?&]v=([^&]+)/);
-    const id = match ? match[1] : '5YV_iKnzDRg';
-    return `https://www.youtube.com/embed/${id}?autoplay=1&rel=0`;
-  }
-  if (url.includes('youtu.be/')) {
-    const id = url.split('youtu.be/')[1]?.split(/[?&]/)[0] || '5YV_iKnzDRg';
-    return `https://www.youtube.com/embed/${id}?autoplay=1&rel=0`;
-  }
-  if (url.includes('vimeo.com/')) {
-    const id = url.split('vimeo.com/')[1]?.split(/[?&]/)[0];
-    return `https://player.vimeo.com/video/${id}?autoplay=1`;
-  }
-  return url;
-}
-
-function isIframeEmbed(url) {
-  if (!url) return true;
-  return url.includes('youtube.com') || url.includes('youtu.be') || url.includes('vimeo.com');
-}
-
 export default function AboutBasicsSection({ data }) {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-
   const eyebrow = data?.eyebrow || 'THE BASICS';
   const heading = data?.heading || 'WHAT IS RED LIGHT THERAPY?';
-  const videoBannerImage = data?.videoBannerImage || '/assets/about/dubai-rlt-banner.jpg';
-  const rawVideoUrl = data?.videoUrl || '';
-  const effectiveVideoUrl = rawVideoUrl.trim() || DEFAULT_CLINICAL_VIDEO;
+  const bannerImage = resolveImageUrl(data?.videoBannerImage) || '/assets/about/dubai-rlt-banner.jpg';
 
   const explanationP1 =
     data?.explanationP1 ||
@@ -50,21 +19,6 @@ export default function AboutBasicsSection({ data }) {
     data?.explanationP2 ||
     'Hospitals and physiotherapy clinics have used the same wavelengths for over two decades. LUMA brings that clinical-grade output into a device built for daily use at home, with no appointments and no downtime.';
   const statCards = data?.statCards && data.statCards.length > 0 ? data.statCards : defaultStatCards;
-
-  // Keyboard Escape listener & document body scroll lock
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') setIsModalOpen(false);
-    };
-    if (isModalOpen) {
-      window.addEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = 'hidden';
-    }
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = '';
-    };
-  }, [isModalOpen]);
 
   return (
     <section
@@ -84,36 +38,20 @@ export default function AboutBasicsSection({ data }) {
           </h2>
         </div>
 
-        {/* Wide Video Banner with Center Play Button */}
+        {/* Wide Banner Image */}
         <div className="mt-7 sm:mt-9 lg:mt-[calc(80*var(--u))] lg:pl-[calc(522*var(--u))] lg:pr-[calc(518*var(--u))]">
-          <div
-            onClick={() => setIsModalOpen(true)}
-            role="button"
-            tabIndex={0}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                setIsModalOpen(true);
-              }
-            }}
-            aria-label="Play clinical demonstration video"
-            className="group relative w-full lg:w-[calc(2800*var(--u))] aspect-[2800/755] min-h-[220px] sm:min-h-[280px] lg:min-h-0 lg:h-[calc(755*var(--u))] rounded-[20px] sm:rounded-[28px] lg:rounded-[calc(50*var(--u))] overflow-hidden bg-[#010101] select-none cursor-pointer shadow-lg hover:shadow-2xl transition-all"
-          >
+          <div className="relative w-full lg:w-[calc(2800*var(--u))] aspect-[2800/755] min-h-[220px] sm:min-h-[280px] lg:min-h-0 lg:h-[calc(755*var(--u))] rounded-[20px] sm:rounded-[28px] lg:rounded-[calc(50*var(--u))] overflow-hidden bg-[#010101] select-none shadow-lg">
             <img
-              src={videoBannerImage}
+              src={bannerImage}
               alt="Red light therapy clinical demonstration"
-              className="w-full h-full object-cover object-center block group-hover:scale-[1.02] transition-transform duration-500"
+              className="w-full h-full object-cover object-center block"
               draggable={false}
+              onError={(e) => {
+                if (!e.currentTarget.src.includes('/assets/about/dubai-rlt-banner.jpg')) {
+                  e.currentTarget.src = '/assets/about/dubai-rlt-banner.jpg';
+                }
+              }}
             />
-
-            {/* Dark Overlay & Center Play Button */}
-            <div className="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/30 transition-colors">
-              <div className="w-[50px] h-[50px] sm:w-[65px] sm:h-[65px] lg:w-[calc(110*var(--u))] lg:h-[calc(110*var(--u))] rounded-full bg-[#ED2024] text-white flex items-center justify-center pl-1 shadow-[0_0_35px_rgba(237,32,36,0.6)] group-hover:scale-115 active:scale-95 transition-transform duration-300">
-                <svg className="w-5 h-5 sm:w-6 sm:h-6 lg:w-[calc(40*var(--u))] lg:h-[calc(40*var(--u))] fill-current" viewBox="0 0 24 24">
-                  <path d="M8 5v14l11-7z" />
-                </svg>
-              </div>
-            </div>
           </div>
         </div>
 
@@ -173,79 +111,6 @@ export default function AboutBasicsSection({ data }) {
         </div>
       </div>
 
-      {/* =========================================================================
-          INTERACTIVE CLINICAL VIDEO MODAL POPUP
-          Opens when user clicks the play button or banner on About page
-          ========================================================================= */}
-      {isModalOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          onClick={() => setIsModalOpen(false)}
-          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 md:p-8 animate-fadeIn"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-4xl bg-[#141416] text-white rounded-[20px] sm:rounded-[28px] border border-white/15 overflow-hidden shadow-2xl flex flex-col max-h-[92vh]"
-          >
-            {/* Modal Header */}
-            <div className="px-5 sm:px-7 py-4 border-b border-white/10 flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <span className="px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wider bg-[#ED2024] text-white">
-                  CLINICAL DEMONSTRATION
-                </span>
-                <span className="hidden sm:inline text-xs sm:text-sm font-light text-white/75 uppercase tracking-wide">
-                  What Is Red Light Therapy?
-                </span>
-              </div>
-
-              {/* Close Button */}
-              <button
-                type="button"
-                onClick={() => setIsModalOpen(false)}
-                aria-label="Close video modal"
-                className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-sm sm:text-base font-bold transition-all cursor-pointer"
-              >
-                ✕
-              </button>
-            </div>
-
-            {/* Video Player */}
-            <div className="relative w-full aspect-video bg-black flex items-center justify-center overflow-hidden">
-              {isIframeEmbed(effectiveVideoUrl) ? (
-                <iframe
-                  src={getEmbedUrl(effectiveVideoUrl)}
-                  title="Clinical Red Light Therapy Video"
-                  className="w-full h-full border-0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
-              ) : (
-                <video
-                  src={effectiveVideoUrl}
-                  poster={videoBannerImage}
-                  controls
-                  autoPlay
-                  playsInline
-                  className="w-full h-full object-contain"
-                />
-              )}
-            </div>
-
-            {/* Modal Footer / Description */}
-            <div className="p-4 sm:p-6 bg-[#0E0E10] border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-              <div className="text-xs sm:text-sm font-light text-white/80 leading-relaxed">
-                <p className="m-0">
-                  Clinical-grade 660nm Red and 850nm Near-Infrared wavelengths stimulating cellular ATP production with zero UV radiation.
-                </p>
-              </div>
-              <span className="text-[11px] font-semibold text-emerald-400 shrink-0">
-                ✓ Clinical Grade Video
-              </span>
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   );
 }

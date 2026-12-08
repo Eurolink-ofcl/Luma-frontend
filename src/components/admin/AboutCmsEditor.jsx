@@ -1,6 +1,5 @@
 ﻿import React, { useState, useEffect } from 'react';
 import ImageUploadField from './ImageUploadField';
-import VideoUploadField from './VideoUploadField';
 
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL ||
@@ -603,13 +602,12 @@ export default function AboutCmsEditor({ onOpenLivePage }) {
             </div>
 
             <div className="pt-2">
-              <VideoUploadField
-                label="Wide Section Video & Poster (Clinical Demo)"
-                videoUrl={pageData?.basics?.videoUrl || ''}
-                posterUrl={pageData?.basics?.videoBannerImage || '/assets/about/dubai-rlt-banner.jpg'}
-                onVideoChange={(val) => updateField('basics', 'videoUrl', val)}
-                onPosterChange={(val) => updateField('basics', 'videoBannerImage', val)}
-                helpText="Upload a video file (.mp4, .webm, .mov) directly from your device, or paste a video URL."
+              <ImageUploadField
+                label="Wide Section Banner Image"
+                value={pageData?.basics?.videoBannerImage || ''}
+                onChange={(val) => updateField('basics', 'videoBannerImage', val)}
+                defaultPath="/assets/about/dubai-rlt-banner.jpg"
+                helpText="Upload a wide banner image from your device. Recommended: 2800 x 755px (JPG, PNG, or WEBP)"
               />
             </div>
 
