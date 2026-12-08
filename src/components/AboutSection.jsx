@@ -14,8 +14,9 @@ export default function AboutSection({ onNavigate, data }) {
   const btnLink = data?.btnLink || '/about';
   const chamberImage = data?.chamberImage || '/assets/about-chamber-perfect.jpg';
 
-  const isLumaInEyebrow = /LUMA/i.test(eyebrow);
-  const eyebrowPrefix = isLumaInEyebrow ? eyebrow.replace(/LUMA/i, '').trim() : eyebrow;
+  const eyebrowWords = eyebrow.trim().split(/\s+/).filter(Boolean);
+  const eyebrowPrefix = eyebrowWords.length > 1 ? eyebrowWords.slice(0, -1).join(' ') : eyebrow.trim();
+  const eyebrowHighlight = eyebrowWords.length > 1 ? eyebrowWords[eyebrowWords.length - 1] : '';
 
   return (
     <section
@@ -25,10 +26,10 @@ export default function AboutSection({ onNavigate, data }) {
     >
       {/* Section Header (PSD Group 1: x=1019..2814, y=2196..2403 on 3840px canvas) */}
       <div className="text-center mx-auto px-6 lg:px-0">
-        {/* 'About LUMA': Manrope-Medium (500), 40px at 3840w, tracking 20 (0.02em), #131313 & #ED2024 */}
+        {/* Eyebrow: Manrope-Medium (500), 40px at 3840w, tracking 20 (0.02em), #131313 & #ED2024 */}
         <p className="text-xs sm:text-sm lg:text-[calc(40*var(--u))] uppercase tracking-[0.02em] font-medium leading-none">
-          <span className="text-[#131313]">{eyebrowPrefix} </span>
-          {isLumaInEyebrow && <span className="text-[#ED2024]">LUMA</span>}
+          <span className="text-[#131313]">{eyebrowPrefix}{eyebrowHighlight ? ' ' : ''}</span>
+          {eyebrowHighlight && <span className="text-[#ED2024]">{eyebrowHighlight}</span>}
         </p>
 
         {/* Heading: Manrope-ExtraLight (200), 80px at 3840w, tracking 20 (0.02em), #131313, gap 47px */}
