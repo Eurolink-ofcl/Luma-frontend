@@ -53,8 +53,8 @@ export default function AboutIntroSection({ onNavigateHome, data }) {
           </span>
 
           <span className="lg:ml-[calc(28*var(--u))] text-[13px] sm:text-[14px] lg:text-[calc(30*var(--u))] font-medium tracking-normal leading-none pb-[1px] lg:pb-[calc(2*var(--u))]">
-            <span className="text-[#010102]">About </span>
-            <span className="text-[#ED2024]">LUMA</span>
+            <span className="text-[#010102]">THE </span>
+            <span className="text-[#ED2024]">SCIENCE</span>
           </span>
         </nav>
 
