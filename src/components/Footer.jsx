@@ -241,7 +241,7 @@ export default function Footer({ onOpenCart, onNavigate, data }) {
               </div>
               <div className="flex flex-col gap-3.5 lg:gap-[calc(45*var(--u))]">
                 <a href="#products" className="block hover:text-[#ED2024] transition-colors">LUMA MAX</a>
-                <a href="#about" className="block hover:text-[#ED2024] transition-colors">ABOUT LUMA</a>
+                <a href="#about" className="block hover:text-[#ED2024] transition-colors">THE SCIENCE</a>
               </div>
             </div>
           </div>
