@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import ImageUploadField from './ImageUploadField';
 
 const API_BASE_URL =

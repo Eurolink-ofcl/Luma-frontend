@@ -160,7 +160,7 @@ export default function Navbar({
                   currentPage === 'about' ? 'text-[#ED2024]' : 'text-[#FFFFFF] hover:text-white'
                 }`}
               >
-                ABOUT &nbsp;LUMA
+                THE &nbsp;SCIENCE
                 <span
                   className={`absolute bottom-0 left-0 h-[2px] bg-[#EC2024] transition-all duration-300 rounded ${
                     currentPage === 'about' ? 'w-full' : 'w-0 group-hover:w-full'
