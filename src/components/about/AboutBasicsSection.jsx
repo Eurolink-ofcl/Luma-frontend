@@ -8,7 +8,7 @@ const defaultStatCards = [
 ];
 
 export default function AboutBasicsSection({ data }) {
-  const eyebrow = data?.eyebrow || 'THE BASICS';
+  const eyebrow = data?.eyebrow || 'THE SCIENCE';
   const heading = data?.heading || 'WHAT IS RED LIGHT THERAPY?';
   const bannerImage = resolveImageUrl(data?.videoBannerImage) || '/assets/about/dubai-rlt-banner.jpg';
 
