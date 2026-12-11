@@ -111,43 +111,6 @@ export default function AboutCmsEditor({ onOpenLivePage }) {
     }));
   };
 
-  const updateParagraph = (index, value) => {
-    setPageData((prev) => {
-      const newParagraphs = [...(prev.intro?.paragraphs || [])];
-      newParagraphs[index] = value;
-      return {
-        ...prev,
-        intro: {
-          ...prev.intro,
-          paragraphs: newParagraphs,
-        },
-      };
-    });
-  };
-
-  const addParagraph = () => {
-    setPageData((prev) => ({
-      ...prev,
-      intro: {
-        ...prev.intro,
-        paragraphs: [...(prev.intro?.paragraphs || []), 'New paragraph text...'],
-      },
-    }));
-  };
-
-  const removeParagraph = (index) => {
-    setPageData((prev) => {
-      const newParagraphs = prev.intro?.paragraphs?.filter((_, i) => i !== index);
-      return {
-        ...prev,
-        intro: {
-          ...prev.intro,
-          paragraphs: newParagraphs,
-        },
-      };
-    });
-  };
-
   const updateStatCard = (index, key, value) => {
     setPageData((prev) => {
       const newStats = [...(prev.basics?.statCards || [])];
@@ -323,7 +286,6 @@ export default function AboutCmsEditor({ onOpenLivePage }) {
   const sectionsNav = [
     { id: 'all', label: 'All Sections' },
     { id: 'hero', label: '1. Hero Banner' },
-    { id: 'intro', label: '2. Story & Mission' },
     { id: 'basics', label: '3. Basics & Stat Cards' },
     { id: 'science', label: '4. Science & Steps' },
     { id: 'benefits', label: '5. Outcomes & Benefits' },
@@ -445,113 +407,6 @@ export default function AboutCmsEditor({ onOpenLivePage }) {
                 onChange={(val) => updateField('hero', 'bannerImage', val)}
                 defaultPath="/assets/about/hero-bg.jpg"
                 helpText="Upload an image from your device. Recommended: 3840 x 850px (JPG, PNG, or WEBP)"
-              />
-            </div>
-          </div>
-        )}
-
-        {/* ================= SECTION 2: INTRO & MISSION ================= */}
-        {(activeSection === 'all' || activeSection === 'intro') && (
-          <div className="bg-white border border-[#E2E8F0] rounded-[16px] sm:rounded-[20px] p-6 sm:p-8 shadow-[0_1px_3px_rgba(0,0,0,0.04)] space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#F1F5F9] gap-2">
-              <div className="flex items-center gap-2.5">
-                <span className="text-[20px] text-[#C29D62]">🌐</span>
-                <h3
-                  style={{ fontFamily: 'Georgia, Cambria, "Times New Roman", serif' }}
-                  className="text-[17px] sm:text-[18px] font-semibold text-[#1E293B]"
-                >
-                  Section 2: Brand Story &amp; Mission
-                </h3>
-              </div>
-              <span className="self-start sm:self-auto text-[10px] font-bold uppercase tracking-[0.08em] px-2.5 py-1 rounded-md bg-[#FFF7ED] text-[#C2410C] border border-[#FFEDD5]">
-                ABOUT STORY
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-[12px] font-semibold text-[#64748B] mb-1.5">
-                  Heading Line 1
-                </label>
-                <input
-                  type="text"
-                  value={pageData?.intro?.headingLine1 || ''}
-                  onChange={(e) => updateField('intro', 'headingLine1', e.target.value)}
-                  className="w-full bg-white border border-[#E2E8F0] focus:border-[#C29D62] focus:ring-1 focus:ring-[#C29D62] rounded-[8px] px-4 py-2.5 text-[14px] text-[#1E293B] outline-none shadow-xs transition-colors"
-                  placeholder="THE SCIENCE OF LIGHT."
-                />
-              </div>
-
-              <div>
-                <label className="block text-[12px] font-semibold text-[#64748B] mb-1.5">
-                  Heading Line 2
-                </label>
-                <input
-                  type="text"
-                  value={pageData?.intro?.headingLine2 || ''}
-                  onChange={(e) => updateField('intro', 'headingLine2', e.target.value)}
-                  className="w-full bg-white border border-[#E2E8F0] focus:border-[#C29D62] focus:ring-1 focus:ring-[#C29D62] rounded-[8px] px-4 py-2.5 text-[14px] text-[#1E293B] outline-none shadow-xs transition-colors"
-                  placeholder="THE ART OF LIVING WELL."
-                />
-              </div>
-            </div>
-
-            <div className="pt-2">
-              <ImageUploadField
-                label="Story Panel Image (Left Column)"
-                value={pageData?.intro?.storyImage || ''}
-                onChange={(val) => updateField('intro', 'storyImage', val)}
-                defaultPath="/assets/about/story-panel.jpg"
-                helpText="Upload a lifestyle/panel photo from your device. Recommended: 1325 x 1000px"
-              />
-            </div>
-
-            <div className="space-y-3 pt-2">
-              <div className="flex items-center justify-between">
-                <label className="block text-[12px] font-semibold text-[#64748B]">
-                  About Us Description Paragraphs ({pageData?.intro?.paragraphs?.length || 0})
-                </label>
-                <button
-                  type="button"
-                  onClick={addParagraph}
-                  className="text-[11.5px] text-[#C29D62] hover:text-[#9A6726] font-bold uppercase tracking-wider flex items-center gap-1 cursor-pointer"
-                >
-                  + Add Paragraph
-                </button>
-              </div>
-
-              {(pageData?.intro?.paragraphs || []).map((p, idx) => (
-                <div key={idx} className="relative group p-3.5 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
-                  <div className="flex items-center justify-between text-[11px] text-[#64748B] mb-1">
-                    <span className="font-semibold">Paragraph {idx + 1}</span>
-                    <button
-                      type="button"
-                      onClick={() => removeParagraph(idx)}
-                      className="text-red-500 hover:text-red-700 text-[11px] font-semibold cursor-pointer"
-                    >
-                      Delete
-                    </button>
-                  </div>
-                  <textarea
-                    rows={3}
-                    value={p}
-                    onChange={(e) => updateParagraph(idx, e.target.value)}
-                    className="w-full bg-white border border-[#E2E8F0] focus:border-[#C29D62] focus:ring-1 focus:ring-[#C29D62] rounded-[8px] p-3 text-[#1E293B] text-[13.5px] outline-none transition-colors leading-relaxed shadow-xs"
-                  />
-                </div>
-              ))}
-            </div>
-
-            <div>
-              <label className="block text-[12px] font-semibold text-[#64748B] mb-1.5">
-                Closing Red Tagline
-              </label>
-              <input
-                type="text"
-                value={pageData?.intro?.tagline || ''}
-                onChange={(e) => updateField('intro', 'tagline', e.target.value)}
-                className="w-full bg-white border border-[#E2E8F0] focus:border-[#C29D62] rounded-[8px] px-4 py-2.5 text-[#ED2024] font-bold text-[14px] outline-none shadow-xs"
-                placeholder="LUMA Red Light Therapy for a Brighter You."
               />
             </div>
           </div>
