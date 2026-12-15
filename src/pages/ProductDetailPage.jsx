@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import ProductDetailHeroSection from '../components/products/ProductDetailHeroSection';
 import ProductDetailBenefitSection from '../components/products/ProductDetailBenefitSection';
 import ProductDetailSpecsSection from '../components/products/ProductDetailSpecsSection';
