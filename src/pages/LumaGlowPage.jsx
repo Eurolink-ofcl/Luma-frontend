@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import LumaGlowDetailSection from '../components/products/LumaGlowDetailSection';
 import ProductDetailBenefitSection from '../components/products/ProductDetailBenefitSection';
 import ProductDetailSpecsSection from '../components/products/ProductDetailSpecsSection';
@@ -50,6 +50,7 @@ export default function LumaGlowPage({ onOpenCart, onOpenCheckout, onNavigateHom
 
       {/* 4th Main Section: FIND YOUR DEVICE SECTION (PSD canvas y=5450..6984) */}
       <LumaGlowDeviceFinderSection
+        currentProductId="luma-glow"
         onNavigateHome={onNavigateHome}
         onNavigateProduct={onNavigateProduct}
         onOpenCart={onOpenCart}
