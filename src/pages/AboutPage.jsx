@@ -15,24 +15,40 @@ const API_BASE_URL =
 
 export default function AboutPage({ onNavigateHome, onOpenCart }) {
   const [pageContent, setPageContent] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   // Fetch dynamic CMS content from MongoDB
   useEffect(() => {
+    let isMounted = true;
     fetch(`${API_BASE_URL}/pages/about`)
       .then((res) => {
         if (!res.ok) throw new Error('CMS API response not ok');
         return res.json();
       })
       .then((data) => {
-        if (data && data.success && data.data) {
+        if (isMounted && data && data.success && data.data) {
           setPageContent(data.data);
         }
       })
       .catch((err) => {
-        // Falls back seamlessly to the hardcoded default props inside components
-        console.warn('Notice: Loading default content (backend CMS endpoint not reached yet):', err.message);
+        console.error('Error loading About page content from database:', err.message);
+      })
+      .finally(() => {
+        if (isMounted) setLoading(false);
       });
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
+
+  if (loading) {
+    return (
+      <div className="w-full min-h-[70vh] bg-[#FFFFFF] flex items-center justify-center">
+        <div className="w-8 h-8 border-2 border-[#ED2024] border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
 
   return (
     <div className="w-full bg-[#FFFFFF] text-[#000000]">

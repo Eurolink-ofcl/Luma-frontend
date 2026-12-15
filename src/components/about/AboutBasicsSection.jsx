@@ -1,24 +1,15 @@
 import React from 'react';
 import { resolveImageUrl } from '../../config/api.js';
 
-const defaultStatCards = [
-  { num: '2', unit: '', label: 'WAVE LENGTH USED' },
-  { num: '20+', unit: 'YRS', label: 'CLINICAL RESEARCH' },
-  { num: '0', unit: '', label: 'UV EXPOSURE' },
-];
-
 export default function AboutBasicsSection({ data }) {
-  const eyebrow = data?.eyebrow || 'THE SCIENCE';
-  const heading = data?.heading || 'WHAT IS RED LIGHT THERAPY?';
-  const bannerImage = resolveImageUrl(data?.videoBannerImage) || '/assets/about/dubai-rlt-banner.jpg';
+  if (!data) return null;
 
-  const explanationP1 =
-    data?.explanationP1 ||
-    'Red light therapy (RLT) uses specific wavelengths of red and near-infrared light to pass gently through skin and reach the cells beneath it. Unlike UV light, it carries no burning risk \u2014 it simply delivers energy your cells already know how to use.';
-  const explanationP2 =
-    data?.explanationP2 ||
-    'Hospitals and physiotherapy clinics have used the same wavelengths for over two decades. LUMA brings that clinical-grade output into a device built for daily use at home, with no appointments and no downtime.';
-  const statCards = data?.statCards && data.statCards.length > 0 ? data.statCards : defaultStatCards;
+  const eyebrow = data.eyebrow || '';
+  const heading = data.heading || '';
+  const bannerImage = resolveImageUrl(data.videoBannerImage) || '';
+  const explanationP1 = data.explanationP1 || '';
+  const explanationP2 = data.explanationP2 || '';
+  const statCards = Array.isArray(data.statCards) ? data.statCards : [];
 
   return (
     <section
@@ -28,43 +19,52 @@ export default function AboutBasicsSection({ data }) {
     >
       <div className="w-full max-w-[1440px] lg:max-w-none mx-auto px-6 sm:px-10 lg:px-0">
         {/* Centered Header */}
-        <div className="text-center flex flex-col items-center">
-          <p className="text-[16px] sm:text-[18px] lg:text-[calc(50*var(--u))] font-normal uppercase tracking-[0.02em] text-[#ED2024] leading-none">
-            {eyebrow}
-          </p>
+        {(eyebrow || heading) && (
+          <div className="text-center flex flex-col items-center">
+            {eyebrow && (
+              <p className="text-[16px] sm:text-[18px] lg:text-[calc(50*var(--u))] font-normal uppercase tracking-[0.02em] text-[#ED2024] leading-none">
+                {eyebrow}
+              </p>
+            )}
 
-          <h2 className="mt-2.5 sm:mt-3.5 lg:mt-[calc(44*var(--u))] text-[26px] sm:text-[36px] md:text-[44px] lg:text-[calc(100*var(--u))] font-extralight uppercase tracking-[0.02em] text-[#000000] leading-none">
-            {heading}
-          </h2>
-        </div>
+            {heading && (
+              <h2 className="mt-2.5 sm:mt-3.5 lg:mt-[calc(44*var(--u))] text-[26px] sm:text-[36px] md:text-[44px] lg:text-[calc(100*var(--u))] font-extralight uppercase tracking-[0.02em] text-[#000000] leading-none">
+                {heading}
+              </h2>
+            )}
+          </div>
+        )}
 
         {/* Wide Banner Image */}
-        <div className="mt-7 sm:mt-9 lg:mt-[calc(80*var(--u))] lg:pl-[calc(522*var(--u))] lg:pr-[calc(518*var(--u))]">
-          <div className="relative w-full lg:w-[calc(2800*var(--u))] aspect-[2800/755] min-h-[220px] sm:min-h-[280px] lg:min-h-0 lg:h-[calc(755*var(--u))] rounded-[20px] sm:rounded-[28px] lg:rounded-[calc(50*var(--u))] overflow-hidden bg-[#010101] select-none shadow-lg">
-            <img
-              src={bannerImage}
-              alt="Red light therapy clinical demonstration"
-              className="w-full h-full object-cover object-center block"
-              draggable={false}
-              onError={(e) => {
-                if (!e.currentTarget.src.includes('/assets/about/dubai-rlt-banner.jpg')) {
-                  e.currentTarget.src = '/assets/about/dubai-rlt-banner.jpg';
-                }
-              }}
-            />
+        {bannerImage && (
+          <div className="mt-7 sm:mt-9 lg:mt-[calc(80*var(--u))] lg:pl-[calc(522*var(--u))] lg:pr-[calc(518*var(--u))]">
+            <div className="relative w-full lg:w-[calc(2800*var(--u))] aspect-[2800/755] min-h-[220px] sm:min-h-[280px] lg:min-h-0 lg:h-[calc(755*var(--u))] rounded-[20px] sm:rounded-[28px] lg:rounded-[calc(50*var(--u))] overflow-hidden bg-[#010101] select-none shadow-lg">
+              <img
+                src={bannerImage}
+                alt={heading || 'Red light therapy clinical demonstration'}
+                className="w-full h-full object-cover object-center block"
+                draggable={false}
+              />
+            </div>
           </div>
-        </div>
+        )}
 
-        {/* Bottom Row: Left Copy + 3 Red Stat Cards */}
+        {/* Bottom Row: Left Copy + Red Stat Cards */}
         <div className="mt-8 sm:mt-10 lg:mt-[calc(80*var(--u))] lg:pl-[calc(522*var(--u))] lg:pr-[calc(518*var(--u))] flex flex-col lg:flex-row items-start justify-between gap-8 sm:gap-10 lg:gap-0">
-          <div className="w-full lg:w-[calc(1510*var(--u))] lg:pt-[calc(18*var(--u))] text-[13px] sm:text-[14px] lg:text-[calc(30*var(--u))] font-normal tracking-[0.02em] text-[#555555] leading-[1.65] lg:leading-[calc(50*var(--u))]">
-            <p className="m-0 mb-3.5 sm:mb-4 lg:mb-[calc(20*var(--u))]">
-              {explanationP1}
-            </p>
-            <p className="m-0">
-              {explanationP2}
-            </p>
-          </div>
+          {(explanationP1 || explanationP2) && (
+            <div className="w-full lg:w-[calc(1510*var(--u))] lg:pt-[calc(18*var(--u))] text-[13px] sm:text-[14px] lg:text-[calc(30*var(--u))] font-normal tracking-[0.02em] text-[#555555] leading-[1.65] lg:leading-[calc(50*var(--u))]">
+              {explanationP1 && (
+                <p className="m-0 mb-3.5 sm:mb-4 lg:mb-[calc(20*var(--u))]">
+                  {explanationP1}
+                </p>
+              )}
+              {explanationP2 && (
+                <p className="m-0">
+                  {explanationP2}
+                </p>
+              )}
+            </div>
+          )}
 
           {/* Right Column: 3 Red Stat Cards */}
           <div className="w-full lg:w-auto grid grid-cols-3 gap-3 sm:gap-5 lg:flex lg:flex-row lg:items-center lg:gap-[calc(128*var(--u))] shrink-0 select-none">
