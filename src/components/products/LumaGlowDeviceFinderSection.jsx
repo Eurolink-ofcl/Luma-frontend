@@ -44,7 +44,7 @@ export default function LumaGlowDeviceFinderSection({
               titleLine2: p.titleLine2 || words.slice(Math.ceil(words.length / 2)).join(' ') || '',
               price: p.price || 0,
               priceText: `${p.price || 0} ${p.currency || 'AED'}`,
-              image: resolveImageUrl(p.specDeviceImage || p.thumbnail || p.image) || '',
+              image: resolveImageUrl(p.thumbnail || p.specDeviceImage || p.image) || '',
             };
           });
           setLiveProducts(mapped);
