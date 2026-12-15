@@ -154,9 +154,7 @@ export default function LumaSeriesCompareSection({ currentProductId = 'luma-go' 
       el.addEventListener('scroll', checkScroll, { passive: true });
     }
     window.addEventListener('resize', checkScroll);
-    if (seriesProducts.length === 0) return null;
-
-  return () => {
+    return () => {
       if (el) el.removeEventListener('scroll', checkScroll);
       window.removeEventListener('resize', checkScroll);
     };
