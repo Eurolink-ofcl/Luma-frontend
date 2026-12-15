@@ -71,10 +71,10 @@ export default function ReviewsPage({ onNavigateHome }) {
       <ShareStorySection data={pageContent?.shareStory} />
 
       {/* 6th Section: 1-Minute Assessment Quiz (PSD 'Layer 1: One Min Assessment', y=7422..9517) */}
-      <AssessmentQuiz />
+      <AssessmentQuiz data={pageContent?.assessmentQuiz} onNavigateHome={onNavigateHome} />
 
       {/* 7th Section: 4-Icon Trust & Guarantees Strip (PSD 'Layer 1: 4 icon Sec', y=9514..10130) with top divider line */}
-      <TrustGuarantees hasTopLine />
+      <TrustGuarantees hasTopLine data={pageContent?.trustGuarantees} />
     </div>
   );
 }
