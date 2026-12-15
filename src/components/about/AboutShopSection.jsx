@@ -100,7 +100,7 @@ export default function AboutShopSection({ onNavigateHome, onOpenCart, data }) {
               titleLine2: p.titleLine2 || words.slice(Math.ceil(words.length / 2)).join(' ') || '',
               price: p.price || 0,
               priceText: `${p.price || 0} ${p.currency || 'AED'}`,
-              image: p.image || p.thumbnail || '',
+              image: p.specDeviceImage || p.thumbnail || p.image || '',
             };
           });
           setProductsList(mapped);
