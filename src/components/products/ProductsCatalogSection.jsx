@@ -151,7 +151,7 @@ export default function ProductsCatalogSection({
               slug: p.slug,
               displayOrder: order,
               category: p.category || 'half-body',
-              image: p.image || p.thumbnail || `/assets/products/list-product-${(idx % 7) + 1}.jpg`,
+              image: p.image || p.thumbnail || '',
               eyebrow: p.eyebrow || p.name,
               titleLine1: t1 || p.name,
               titleLine2: t2 || '',
@@ -165,11 +165,11 @@ export default function ProductsCatalogSection({
         }
       })
       .catch((err) => {
-        console.warn('Notice: Loading default catalog products:', err.message);
+        console.error('Error loading catalog products:', err.message);
       });
   }, []);
 
-  const productList = liveProducts || catalogProducts;
+  const productList = liveProducts || [];
 
   const filteredProducts =
     activeCategory === 'all'

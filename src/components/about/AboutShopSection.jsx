@@ -77,42 +77,37 @@ const defaultAboutProducts = [
 export default function AboutShopSection({ onNavigateHome, onOpenCart, data }) {
   const { formatPrice } = useCurrency();
   const { addToCart, openCart } = useCart();
-  const [productsList, setProductsList] = useState(defaultAboutProducts);
+  const [productsList, setProductsList] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [addedId, setAddedId] = useState(null);
 
-  // Attempt to sync full live catalog from API if available
+  // Load live catalog from API
   useEffect(() => {
     fetch(`${API_BASE_URL}/products`)
       .then((res) => {
         if (!res.ok) throw new Error('API unavailable');
         return res.json();
       })
-      .then((data) => {
-        const items = data?.data || (Array.isArray(data) ? data : null);
-        if (items && items.length > 0) {
+      .then((resData) => {
+        const items = resData?.data || (Array.isArray(resData) ? resData : []);
+        if (items.length > 0) {
           const mapped = items.map((p, idx) => {
             const words = (p.name || '').split(' ');
             return {
               id: p._id || p.id || `api-prod-${idx}`,
-              eyebrow: p.name || 'LUMA DEVICE',
-              titleLine1: words.slice(0, Math.ceil(words.length / 2)).join(' ') || p.name,
-              titleLine2: words.slice(Math.ceil(words.length / 2)).join(' ') || 'RED LIGHT PANEL',
-              price: p.price || 1299,
-              priceText: `${p.price || 1299} AED`,
-              image: p.image || '/assets/about/product-glow-mask.png',
+              eyebrow: p.eyebrow || p.name || '',
+              titleLine1: p.titleLine1 || words.slice(0, Math.ceil(words.length / 2)).join(' ') || p.name || '',
+              titleLine2: p.titleLine2 || words.slice(Math.ceil(words.length / 2)).join(' ') || '',
+              price: p.price || 0,
+              priceText: `${p.price || 0} ${p.currency || 'AED'}`,
+              image: p.image || p.thumbnail || '',
             };
           });
-          // Merge API items with default about products for richest display
-          setProductsList((prev) => {
-            const existingNames = new Set(prev.map((x) => x.eyebrow?.toUpperCase()));
-            const newFromApi = mapped.filter((m) => !existingNames.has(m.eyebrow?.toUpperCase()));
-            return [...prev, ...newFromApi];
-          });
+          setProductsList(mapped);
         }
       })
       .catch((err) => {
-        console.warn('Using default product showcase list:', err);
+        console.error('Error loading AboutShopSection products:', err);
       });
   }, []);
 
@@ -173,11 +168,13 @@ export default function AboutShopSection({ onNavigateHome, onOpenCart, data }) {
   };
 
   const visibleProducts = productsList.slice(currentIndex, currentIndex + visibleCount);
-  const eyebrow = data?.eyebrow || 'READY WHEN YOU ARE';
-  const headingText = data?.headingLine1 && data?.headingLine2
+  if (!data) return null;
+
+  const eyebrow = data.eyebrow || '';
+  const headingText = data.headingLine1 && data.headingLine2
     ? `${data.headingLine1} ${data.headingLine2}`
-    : 'FIND YOUR DEVICE';
-  const subtext = data?.subtext || 'FREE SHIPPING ACROSS THE UAE · 60-NIGHT TRIAL · 3-YEAR WARRANTY';
+    : (data.headingLine1 || data.headingLine2 || '');
+  const subtext = data.subtext || '';
   return (
     <section
       id="about-shop"

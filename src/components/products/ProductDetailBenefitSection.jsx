@@ -1,43 +1,9 @@
 import React from 'react';
-
-const DEFAULT_BENEFIT_CARDS = [
-  {
-    id: 'benefit-1',
-    eyebrow: '8 WAVELENGTHS',
-    titleLine1: 'TARGETED RED & NEAR-INFRARED',
-    titleLine2: 'THERAPY, AT HOME',
-    description:
-      'LUMA delivers multi-wavelength therapeutic light through high-power medical LEDs with focused optics. Built for restorative sessions at home, in the studio or at the gym.',
-    image: '/assets/nova/benefit-1.jpg',
-    webp: '/assets/nova/benefit-1.webp',
-  },
-  {
-    id: 'benefit-2',
-    eyebrow: 'ERGONOMIC DESIGN',
-    titleLine1: 'COMPACT POWER,',
-    titleLine2: 'EASY TO USE',
-    description:
-      'Engineered for maximum daily convenience with lightweight chassis and versatile positioning. Rated for 50,000 hours of continuous therapeutic performance.',
-    image: '/assets/nova/benefit-2.jpg',
-    webp: '/assets/nova/benefit-2.webp',
-  },
-  {
-    id: 'benefit-3',
-    eyebrow: 'FULL CONTROL',
-    titleLine1: 'YOUR SESSION,',
-    titleLine2: 'YOUR SETTINGS',
-    description:
-      'Intuitive digital controls let you select wavelengths, adjust intensity, and set session timers. Backed by a 3-year official LUMA warranty.',
-    image: '/assets/nova/benefit-3.jpg',
-    webp: '/assets/nova/benefit-3.webp',
-  },
-];
+import { resolveImageUrl } from '../../config/api.js';
 
 export default function ProductDetailBenefitSection({ product }) {
-  const cards =
-    product?.benefitCards && product.benefitCards.length > 0
-      ? product.benefitCards
-      : DEFAULT_BENEFIT_CARDS;
+  const cards = Array.isArray(product?.benefitCards) ? product.benefitCards : [];
+  if (!product || cards.length === 0) return null;
 
   return (
     <section
@@ -49,8 +15,8 @@ export default function ProductDetailBenefitSection({ product }) {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 sm:gap-12 md:gap-8 lg:gap-10 xl:gap-12 2xl:gap-[calc(282*var(--u))] items-start">
           {cards.map((card, idx) => {
             const cardId = card.id || `card-${idx}`;
-            const img = card.webp || card.image || '/assets/nova/benefit-1.webp';
-            const fallback = card.image || '/assets/nova/benefit-1.jpg';
+            const img = resolveImageUrl(card.webp || card.image) || '';
+            const fallback = resolveImageUrl(card.image || card.webp) || '';
 
             return (
               <div

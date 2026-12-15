@@ -1,10 +1,9 @@
 ﻿import React, { useState, useEffect } from 'react';
 import LumaGoDetailSection from '../components/products/LumaGoDetailSection';
-import LumaGoBenefitSection from '../components/products/LumaGoBenefitSection';
-import LumaGoSpecsSection from '../components/products/LumaGoSpecsSection';
+import ProductDetailBenefitSection from '../components/products/ProductDetailBenefitSection';
+import ProductDetailSpecsSection from '../components/products/ProductDetailSpecsSection';
 import LumaSeriesCompareSection from '../components/products/LumaSeriesCompareSection';
 import LumaGlowDeviceFinderSection from '../components/products/LumaGlowDeviceFinderSection';
-import { GO_FINDER_PRODUCTS } from '../components/products/deviceFinderData';
 
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL ||
@@ -44,18 +43,18 @@ export default function LumaGoPage({ onOpenCart, onOpenCheckout, onNavigateHome,
       {/* 1st Main Section: GO SECTION (PSD canvas y=436..2106) */}
       <LumaGoDetailSection product={product} onOpenCart={onOpenCart} onBuyNow={onOpenCheckout} />
 
-      {/* 2nd Main Section: GO BENEFITS (PSD canvas y=2242..3034) */}
-      <LumaGoBenefitSection />
+      {/* 2nd Main Section: GO BENEFITS */}
+      <ProductDetailBenefitSection product={product} />
 
-      {/* 3rd Main Section: GO SPEC SECTION / TABLE (PSD canvas y=3195..4620) */}
-      <LumaGoSpecsSection />
+      {/* 3rd Main Section: GO SPEC SECTION / TABLE */}
+      <ProductDetailSpecsSection product={product} />
 
-      {/* 4th Main Section: LUMA SERIES SPECIFICATIONS TABLE (PSD canvas y=4818..6160) */}
-      <LumaSeriesCompareSection />
+      {/* 4th Main Section: LUMA SERIES SPECIFICATIONS TABLE */}
+      <LumaSeriesCompareSection currentProductId="luma-go" />
 
-      {/* 5th Main Section: FIND YOUR DEVICE SECTION (PSD canvas y=6458..7992) */}
+      {/* 5th Main Section: FIND YOUR DEVICE SECTION */}
       <LumaGlowDeviceFinderSection
-        products={GO_FINDER_PRODUCTS}
+        currentProductId="luma-go"
         onNavigateHome={onNavigateHome}
         onNavigateProduct={onNavigateProduct}
         onOpenCart={onOpenCart}

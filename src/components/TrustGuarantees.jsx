@@ -71,6 +71,8 @@ export default function TrustGuarantees({ hasTopLine = false, data }) {
       }))
     : guarantees;
 
+  if (!data) return null;
+
   return (
     <section
       id="guarantees"

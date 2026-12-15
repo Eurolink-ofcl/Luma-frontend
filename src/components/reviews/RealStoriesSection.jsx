@@ -339,6 +339,8 @@ export default function RealStoriesSection({ data }) {
     setTouchStartX(null);
   };
 
+  if (!data) return null;
+
   return (
     <section
       id="real-stories"

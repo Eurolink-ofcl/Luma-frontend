@@ -94,10 +94,13 @@ const benefitsData = [
 ];
 
 export default function AboutBenefitsSection({ data }) {
-  const eyebrow = data?.eyebrow || 'SIX OUTCOMES, ONE HABIT';
-  const heading = data?.heading || 'BENEFITS';
-  const items = data?.items && data.items.length > 0 ? data.items : benefitsData;
+  const items = Array.isArray(data?.items) ? data.items : [];
   const [activeIndex, setActiveIndex] = useState(0);
+
+  if (!data || items.length === 0) return null;
+
+  const eyebrow = data.eyebrow || '';
+  const heading = data.heading || '';
   const current = items[activeIndex] || items[0] || {};
 
   const handlePrev = () => {

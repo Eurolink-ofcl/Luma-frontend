@@ -165,6 +165,8 @@ export default function CommunityAskExpertsSection({ data }) {
     }
   };
 
+  if (!data) return null;
+
   return (
     <section
       id="ask-our-experts"

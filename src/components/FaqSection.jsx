@@ -55,6 +55,8 @@ export default function FaqSection({ data }) {
     setOpenIndex(openIndex === idx ? null : idx);
   };
 
+  if (!data) return null;
+
   return (
     <section
       id="faqs"

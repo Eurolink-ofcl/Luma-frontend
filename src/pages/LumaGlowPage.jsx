@@ -1,7 +1,7 @@
 ﻿import React, { useState, useEffect } from 'react';
 import LumaGlowDetailSection from '../components/products/LumaGlowDetailSection';
-import LumaGlowBenefitSection from '../components/products/LumaGlowBenefitSection';
-import LumaGlowSpecsSection from '../components/products/LumaGlowSpecsSection';
+import ProductDetailBenefitSection from '../components/products/ProductDetailBenefitSection';
+import ProductDetailSpecsSection from '../components/products/ProductDetailSpecsSection';
 import LumaGlowDeviceFinderSection from '../components/products/LumaGlowDeviceFinderSection';
 
 const API_BASE_URL =
@@ -42,11 +42,11 @@ export default function LumaGlowPage({ onOpenCart, onOpenCheckout, onNavigateHom
       {/* 1st Main Section: GLOW SECTION (PSD canvas y=436..2106) */}
       <LumaGlowDetailSection product={product} onOpenCart={onOpenCart} onBuyNow={onOpenCheckout} />
 
-      {/* 2nd Main Section: 3 BENEFIT SECTION (PSD canvas y=2242..3050) */}
-      <LumaGlowBenefitSection />
+      {/* 2nd Main Section: 3 BENEFIT SECTION */}
+      <ProductDetailBenefitSection product={product} />
 
-      {/* 3rd Main Section: GLOW SPEC SECTION / TABLE (PSD canvas y=3195..5196) */}
-      <LumaGlowSpecsSection />
+      {/* 3rd Main Section: GLOW SPEC SECTION / TABLE */}
+      <ProductDetailSpecsSection product={product} />
 
       {/* 4th Main Section: FIND YOUR DEVICE SECTION (PSD canvas y=5450..6984) */}
       <LumaGlowDeviceFinderSection

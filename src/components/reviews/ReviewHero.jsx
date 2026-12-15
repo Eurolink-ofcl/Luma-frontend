@@ -9,6 +9,8 @@ export default function ReviewHero({ data, onShareStory, onFindPanel }) {
   const shareStoryBtnText = data?.shareStoryBtnText || 'SHARE YOUR STORY';
   const findPanelBtnText = data?.findPanelBtnText || 'FIND YOUR PANEL';
 
+  if (!data) return null;
+
   return (
     <section
       id="review-hero"

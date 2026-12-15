@@ -135,6 +135,8 @@ export default function ShareStorySection({ data }) {
     }
   };
 
+  if (!data) return null;
+
   return (
     <section
       id="write-review"

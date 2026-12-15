@@ -174,6 +174,8 @@ export default function ProductRange({ onAddToCart, onNavigate, data }) {
     };
   };
 
+  if (!data) return null;
+
   return (
     <section
       id="products"

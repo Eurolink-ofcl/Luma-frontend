@@ -1,36 +1,14 @@
 import React from 'react';
-
-const DEFAULT_SPEC_ROWS = [
-  { id: 'wavelengths', label: 'WAVELENGTHS', lines: ['660NM (RED) & 850NM (NEAR-INFRARED)'] },
-  { id: 'amps-120v', label: 'AMPS @120V', lines: ['0.89A'] },
-  { id: 'amps-220v', label: 'AMPS @220V', lines: ['0.5A'] },
-  { id: 'dimensions', label: 'DIMENSIONS', lines: ['26.9 X 23 X 5.4 CM'] },
-  { id: 'power-consumption', label: 'POWER CONSUMPTION', lines: ['104W'] },
-  { id: 'leds', label: 'LEDS', lines: ['60 X 5 W LEDS'] },
-  { id: 'beam-angle', label: 'BEAM ANGLE', lines: ['30 DEGREES FOR NIR, 60 DEGREES FOR RED'] },
-  { id: 'timer', label: 'TIMER', lines: ['1-30 MINUTES ADJUSTABLE'] },
-  { id: 'pulse', label: 'PULSE', lines: ['0-9,999 HERTZ ADJUSTABLE'] },
-  { id: 'dimmable', label: 'DIMMABLE', lines: ['0%-100%'] },
-  { id: 'weight', label: 'WEIGHT', lines: ['2.8 KG / 6.17 LB'] },
-  { id: 'led-lifespan', label: 'LED LIFESPAN', lines: ['50,000HRS'] },
-  { id: 'emf-emission', label: 'EMF EMISSION', lines: ['-NEGLIGIBLE'] },
-  { id: 'warranty', label: 'WARRANTY', lines: ['3 YEARS'] },
-  { id: 'best-for', label: 'BEST FOR', lines: ['TARGETED'] },
-  { id: 'max-area', label: 'MAX AREA', lines: ['71 X 55 CM'] },
-];
+import { resolveImageUrl } from '../../config/api.js';
 
 export default function ProductDetailSpecsSection({ product }) {
-  const productName = product?.eyebrow || product?.name || 'LUMA';
-  const specRows =
-    product?.specRows && product.specRows.length > 0
-      ? product.specRows
-      : DEFAULT_SPEC_ROWS;
+  const specRows = Array.isArray(product?.specRows) ? product.specRows : [];
+  if (!product || specRows.length === 0) return null;
 
-  const deviceImg =
-    product?.specDeviceImage ||
-    product?.thumbnail ||
-    product?.image ||
-    '/assets/nova/spec-nova-device.png';
+  const productName = product.eyebrow || product.name || '';
+  const deviceImg = resolveImageUrl(
+    product.specDeviceImage || product.thumbnail || product.image || ''
+  );
 
   return (
     <section

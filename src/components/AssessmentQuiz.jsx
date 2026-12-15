@@ -557,6 +557,8 @@ export default function AssessmentQuiz({ data, onNavigate }) {
   const activeOptionIdx =
     hoveredIdx !== null ? hoveredIdx : answers[currentStep];
 
+  if (!data) return null;
+
   return (
     <section
       id="assessment-quiz"

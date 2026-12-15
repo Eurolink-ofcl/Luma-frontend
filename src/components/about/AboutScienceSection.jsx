@@ -1,55 +1,13 @@
 import React from 'react';
 
-const defaultWavelengthCards = [
-  {
-    badgeLine1: '660NM',
-    badgeLine2: 'RED',
-    title: 'RED LIGHT',
-    body: "Visible red light around 660 nanometers is absorbed by the skin's surface layers, where it targets collagen production, circulation and surface-level inflammation the wavelength behind LUMA's skin and recovery benefits.",
-  },
-  {
-    badgeLine1: '850NM',
-    badgeLine2: 'NIR',
-    title: 'NEAR- INFRARED LIGHT',
-    body: 'Invisible near-infrared light around 850 nanometers travels deeper, reaching muscle and joint tissue. This is the wavelength most associated with pain relief, deep recovery and reduced soreness after activity.',
-  },
-];
-
-const defaultSteps = [
-  {
-    num: '01',
-    title: 'LIGHT REACHES THE SKIN',
-    body: 'Low-level red and near-infrared light, with no UV. Gentle warmth is normal.',
-  },
-  {
-    num: '02',
-    title: 'CELLS ABSORB ENERGY',
-    body: 'Mitochondria, the energy centres of your cells, absorb the light, which may boost ATP production.',
-  },
-  {
-    num: '03',
-    title: 'RECOVERY MAY ACCELERATE',
-    body: 'With more energy available, cells may repair and regenerate more efficiently.',
-  },
-  {
-    num: '04',
-    title: 'RESULTS BUILD OVER TIME',
-    body: 'Short, consistent sessions over several weeks are typical. Results vary.',
-  },
-];
-
 export default function AboutScienceSection({ data }) {
-  const eyebrow = data?.eyebrow || 'THE SCIENCE';
-  const heading = data?.heading || 'HOW IT WORKS';
-  const subheadline =
-    data?.subheadline ||
-    'TWO WAVELENGTHS, ONE MECHANISM — LIGHT ENERGY CONVERTED INTO CELLULAR FUEL';
+  if (!data) return null;
 
-  const wavelengthCards =
-    data?.wavelengthCards && data.wavelengthCards.length > 0
-      ? data.wavelengthCards
-      : defaultWavelengthCards;
-  const steps = data?.steps && data.steps.length > 0 ? data.steps : defaultSteps;
+  const eyebrow = data.eyebrow || '';
+  const heading = data.heading || '';
+  const subheadline = data.subheadline || '';
+  const wavelengthCards = Array.isArray(data.wavelengthCards) ? data.wavelengthCards : [];
+  const steps = Array.isArray(data.steps) ? data.steps : [];
 
   return (
     <section

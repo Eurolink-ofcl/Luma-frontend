@@ -15,6 +15,8 @@ export default function CommunityQuizCtaSection({ onStartQuiz, data }) {
       ? rawWhatsappUrl
       : 'https://wa.me/971501234567';
 
+  if (!data) return null;
+
   return (
     <section
       id="community-quiz-cta"

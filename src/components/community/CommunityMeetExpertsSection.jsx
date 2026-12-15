@@ -30,6 +30,8 @@ export default function CommunityMeetExpertsSection({ data }) {
     data?.subheading || 'EVERY TALK AND ANSWER COMES FROM A QUALIFIED PROFESSIONAL.';
   const expertList = data?.experts && data.experts.length > 0 ? data.experts : experts;
 
+  if (!data) return null;
+
   return (
     <section
       id="meet-our-experts"

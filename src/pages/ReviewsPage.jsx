@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import ReviewHero from '../components/reviews/ReviewHero';
 import RealStoriesSection from '../components/reviews/RealStoriesSection';
 import RealStoryGallerySection from '../components/reviews/RealStoryGallerySection';

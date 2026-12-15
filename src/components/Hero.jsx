@@ -17,14 +17,7 @@ export default function Hero({ data }) {
   const findPanelBtnText = data?.findPanelBtnText || 'FIND YOUR PANEL';
   const findPanelBtnLink = data?.findPanelBtnLink || '#assessment-quiz';
 
-  // Build dynamic carousel slides (using custom slides from CMS if provided, or default gallery images)
-  const defaultImages = [
-    resolveImageUrl(data?.bgImage) || data?.bgImage || '/assets/hero-bg.jpg',
-    '/assets/about/story-panel.jpg',
-    '/assets/community-bg.jpg',
-    '/assets/about-chamber-perfect.jpg',
-  ];
-
+  // Build dynamic carousel slides strictly from CMS data
   const rawSlides = Array.isArray(data?.slides) && data.slides.length > 0
     ? data.slides
     : (Array.isArray(data?.images) && data.images.length > 0 ? data.images : null);
@@ -32,14 +25,12 @@ export default function Hero({ data }) {
   const slides = rawSlides
     ? rawSlides.map((s, idx) => ({
         id: s?.id || idx + 1,
-        image: resolveImageUrl(s?.image || s) || s?.image || s || defaultImages[idx % defaultImages.length],
+        image: resolveImageUrl(s?.image || s) || s?.image || s || '',
         alt: s?.alt || `LUMA Hero Slide ${idx + 1}`,
-      }))
-    : defaultImages.map((img, idx) => ({
-        id: idx + 1,
-        image: img,
-        alt: `LUMA Hero Slide ${idx + 1}`,
-      }));
+      })).filter((s) => Boolean(s.image))
+    : (data?.bgImage
+        ? [{ id: 1, image: resolveImageUrl(data.bgImage) || data.bgImage, alt: 'LUMA Hero Slide 1' }]
+        : []);
 
   // Auto-advance carousel slide every 6 seconds
   useEffect(() => {
@@ -51,6 +42,8 @@ export default function Hero({ data }) {
   }, [slides.length]);
 
   const currentSlideIdx = activeSlide < slides.length ? activeSlide : 0;
+
+  if (!data) return null;
 
   return (
     <main

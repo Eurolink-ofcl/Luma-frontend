@@ -9,6 +9,8 @@ export default function CommunitySection({ data }) {
   const askBtnLink = data?.askBtnLink || '#contact';
   const bgImage = data?.bgImage || '/assets/community-bg.jpg';
 
+  if (!data) return null;
+
   return (
     <section
       id="community"

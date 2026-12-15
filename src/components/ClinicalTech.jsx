@@ -231,6 +231,8 @@ export default function ClinicalTech({ data }) {
 
   const active = wavelengths.find((w) => w.id === selectedWavelength) || wavelengths[3];
 
+  if (!data) return null;
+
   return (
     <section
       id="clinical-technology"

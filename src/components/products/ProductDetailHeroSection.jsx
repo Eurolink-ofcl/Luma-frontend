@@ -16,7 +16,7 @@ export default function ProductDetailHeroSection({ product, onOpenCart, onBuyNow
     setOpenAccordion((prev) => (prev === id ? null : id));
   };
 
-  // Derive images list: prioritize CMS images array, fallback to single image, or clean fallback
+  // Derive images list: prioritize CMS images array, then single image
   const heroImages =
     Array.isArray(product?.images) && product.images.length > 0
       ? product.images.map((img, idx) => ({
@@ -34,14 +34,9 @@ export default function ProductDetailHeroSection({ product, onOpenCart, onBuyNow
             alt: product?.name || 'LUMA Device',
           },
         ]
-      : [
-          {
-            id: 'hero-main',
-            src: '/assets/nova/nova-hero-main.webp',
-            fallback: '/assets/nova/nova-hero-main.jpg',
-            alt: product?.name || 'LUMA Device',
-          },
-        ];
+      : [];
+
+  if (!product) return null;
 
   const safeActiveIndex = Math.min(activeImageIndex, Math.max(0, heroImages.length - 1));
   const currentImage = heroImages[safeActiveIndex] || heroImages[0];

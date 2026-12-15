@@ -174,6 +174,8 @@ export default function TrustStrip({ data }) {
     ? data.items.map(getTrustItemSpecs)
     : trustItems;
 
+  if (!data) return null;
+
   return (
     <section
       id="trust-strip"

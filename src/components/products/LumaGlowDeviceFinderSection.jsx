@@ -1,7 +1,13 @@
 import React, { useRef, useState, useEffect, useMemo } from 'react';
-import { ALL_CATALOG_FINDER_PRODUCTS, getFinderProductsFor } from './deviceFinderData';
 import { useCurrency } from '../../context/CurrencyContext';
 import { useCart } from '../../context/CartContext';
+import { resolveImageUrl } from '../../config/api.js';
+
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL ||
+  (typeof window !== 'undefined' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1'
+    ? `${window.location.origin}/api`
+    : 'http://localhost:5000/api');
 
 export default function LumaGlowDeviceFinderSection({
   products: initialProducts,
@@ -12,6 +18,7 @@ export default function LumaGlowDeviceFinderSection({
 }) {
   const { formatPrice } = useCurrency();
   const { addToCart, openCart } = useCart();
+  const [liveProducts, setLiveProducts] = useState(null);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [addedId, setAddedId] = useState(null);
   const [visibleCount, setVisibleCount] = useState(4);
@@ -21,23 +28,42 @@ export default function LumaGlowDeviceFinderSection({
   const touchStartY = useRef(0);
   const lastWheelTime = useRef(0);
 
-  // Derive products list: all products except the current one being viewed
+  useEffect(() => {
+    let isMounted = true;
+    fetch(`${API_BASE_URL}/products`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((resData) => {
+        if (isMounted && resData?.success && Array.isArray(resData.data)) {
+          const mapped = resData.data.map((p) => {
+            const words = (p.name || '').split(' ');
+            return {
+              id: p.slug || p._id,
+              slug: p.slug,
+              eyebrow: p.eyebrow || p.name || '',
+              titleLine1: p.titleLine1 || words.slice(0, Math.ceil(words.length / 2)).join(' ') || p.name || '',
+              titleLine2: p.titleLine2 || words.slice(Math.ceil(words.length / 2)).join(' ') || '',
+              price: p.price || 0,
+              priceText: `${p.price || 0} ${p.currency || 'AED'}`,
+              image: resolveImageUrl(p.image || p.thumbnail) || '',
+            };
+          });
+          setLiveProducts(mapped);
+        }
+      })
+      .catch((err) => {
+        console.error('Error loading device finder products:', err.message);
+      });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  // Derive products list strictly from live API products
   const displayProducts = useMemo(() => {
-    if (currentProductId) {
-      return getFinderProductsFor(currentProductId);
-    }
-    if (initialProducts && initialProducts.length > 4) {
-      return initialProducts;
-    }
-    if (initialProducts && initialProducts.length > 0) {
-      const existingIds = new Set(initialProducts.map((p) => p.id));
-      const additional = ALL_CATALOG_FINDER_PRODUCTS.filter(
-        (p) => !existingIds.has(p.id) && p.id !== currentProductId
-      );
-      return [...initialProducts, ...additional];
-    }
-    return ALL_CATALOG_FINDER_PRODUCTS;
-  }, [initialProducts, currentProductId]);
+    const source = liveProducts || initialProducts || [];
+    if (!currentProductId) return source;
+    return source.filter((p) => p.slug !== currentProductId && p.id !== currentProductId);
+  }, [liveProducts, initialProducts, currentProductId]);
 
   // Responsive visible count tracking (exact integer of cards so no partial cards ever appear)
   useEffect(() => {

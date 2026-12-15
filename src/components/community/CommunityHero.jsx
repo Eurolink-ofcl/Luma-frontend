@@ -49,6 +49,8 @@ export default function CommunityHero({ data }) {
     }
   };
 
+  if (!data) return null;
+
   return (
     <section
       id="community-hero"

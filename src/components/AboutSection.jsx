@@ -1,18 +1,15 @@
 import React from 'react';
 
 export default function AboutSection({ onNavigate, data }) {
-  const eyebrow = data?.eyebrow || 'ABOUT LUMA';
-  const heading = data?.heading || 'THE SCIENCE OF LIGHT. THE ART OF LIVING WELL.';
-  const paragraphs = Array.isArray(data?.paragraphs) && data.paragraphs.length > 0
-    ? data.paragraphs
-    : [
-        'Founded in 2023 in Dubai, UAE, LUMA was created to bring the benefits of red light therapy — once reserved for dermatology offices and recovery clinics — into homes and daily routines everywhere. We design devices that combine advanced light technology with simple, intuitive experiences, so that skin care, recovery, and relaxation fit naturally into your day. Backed by research in photobiomodulation and driven by a passion for accessible wellness, our team works to make science-backed care simple, beautiful, and part of everyday life.',
-        "We're not just building devices — we're building a new standard for everyday wellness, one rooted in light, science, and simplicity.",
-      ];
-  const tagline = data?.tagline || 'LUMA Red Light Therapy for a Brighter You.';
-  const btnText = data?.btnText || 'KNOW MORE';
-  const btnLink = data?.btnLink || '/about';
-  const chamberImage = data?.chamberImage || '/assets/about-chamber-perfect.jpg';
+  if (!data) return null;
+
+  const eyebrow = data.eyebrow || '';
+  const heading = data.heading || '';
+  const paragraphs = Array.isArray(data.paragraphs) ? data.paragraphs : [];
+  const tagline = data.tagline || '';
+  const btnText = data.btnText || '';
+  const btnLink = data.btnLink || '/about';
+  const chamberImage = data.chamberImage || '';
 
   const eyebrowWords = eyebrow.trim().split(/\s+/).filter(Boolean);
   const eyebrowPrefix = eyebrowWords.length > 1 ? eyebrowWords.slice(0, -1).join(' ') : eyebrow.trim();

@@ -153,6 +153,8 @@ export default function BenefitsOverview({ data }) {
   const subtitle = data?.subtitle || 'Evidence-based protocols calibrated for specific wellness outcomes.';
   const cards = (Array.isArray(data?.cards) && data.cards.length > 0) ? data.cards : benefits;
 
+  if (!data) return null;
+
   return (
     <section
       id="benefits"

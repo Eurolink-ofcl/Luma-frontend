@@ -82,6 +82,8 @@ export default function CommunityExpertsSection({ data }) {
     return cardCats.includes(activeCategory.toLowerCase());
   });
 
+  if (!data) return null;
+
   return (
     <section
       id="talk-to-experts"

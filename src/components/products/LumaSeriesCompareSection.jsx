@@ -114,29 +114,29 @@ export default function LumaSeriesCompareSection({ currentProductId = 'luma-go' 
   }, []);
 
   const seriesProducts = useMemo(() => {
+    if (!liveProducts) return [];
     return SERIES_PRODUCTS.map((def) => {
-      if (!liveProducts) return def;
       const matched = liveProducts.find(
         (p) =>
           p.slug === def.id ||
           p.slug === def.name.toLowerCase().replace(/\s+/g, '-') ||
           (p.name && p.name.toUpperCase().includes(def.name))
       );
-      if (!matched) return def;
+      if (!matched) return null;
 
       const customSpecs = matched.seriesCompareSpecs || {};
       return {
         ...def,
-        name: matched.name || def.name,
-        priceAmount: matched.price !== undefined ? Number(matched.price) : def.priceAmount,
-        bestFor: customSpecs.bestFor !== undefined && customSpecs.bestFor !== '' ? customSpecs.bestFor : def.bestFor,
-        coverage: customSpecs.coverage !== undefined && customSpecs.coverage !== '' ? customSpecs.coverage : def.coverage,
-        fitsBestIn: customSpecs.fitsBestIn !== undefined && customSpecs.fitsBestIn !== '' ? customSpecs.fitsBestIn : def.fitsBestIn,
-        ledConfig: customSpecs.ledConfig !== undefined && customSpecs.ledConfig !== '' ? customSpecs.ledConfig : def.ledConfig,
-        panelSize: customSpecs.panelSize !== undefined && customSpecs.panelSize !== '' ? customSpecs.panelSize : def.panelSize,
-        warranty: customSpecs.warranty !== undefined && customSpecs.warranty !== '' ? customSpecs.warranty : def.warranty,
+        name: matched.name || '',
+        priceAmount: matched.price !== undefined ? Number(matched.price) : 0,
+        bestFor: customSpecs.bestFor || '',
+        coverage: customSpecs.coverage || '',
+        fitsBestIn: customSpecs.fitsBestIn || '',
+        ledConfig: customSpecs.ledConfig || '',
+        panelSize: customSpecs.panelSize || '',
+        warranty: customSpecs.warranty || '',
       };
-    });
+    }).filter(Boolean);
   }, [liveProducts]);
 
   const checkScroll = () => {
@@ -154,7 +154,9 @@ export default function LumaSeriesCompareSection({ currentProductId = 'luma-go' 
       el.addEventListener('scroll', checkScroll, { passive: true });
     }
     window.addEventListener('resize', checkScroll);
-    return () => {
+    if (seriesProducts.length === 0) return null;
+
+  return () => {
       if (el) el.removeEventListener('scroll', checkScroll);
       window.removeEventListener('resize', checkScroll);
     };
@@ -166,6 +168,8 @@ export default function LumaSeriesCompareSection({ currentProductId = 'luma-go' 
     const step = 145;
     el.scrollBy({ left: direction === 'left' ? -step : step, behavior: 'smooth' });
   };
+
+  if (seriesProducts.length === 0) return null;
 
   return (
     <section
@@ -245,7 +249,9 @@ export default function LumaSeriesCompareSection({ currentProductId = 'luma-go' 
                     prod.id === currentProductId ||
                     prod.id === (currentProductId || '').toLowerCase().replace(/_/g, '-') ||
                     prod.name.toLowerCase() === (currentProductId || '').toLowerCase();
-                  return (
+                  if (seriesProducts.length === 0) return null;
+
+  return (
                     <th
                       key={prod.id}
                       className={`w-[135px] sm:w-[150px] xl:w-[13.6%] min-w-[135px] sm:min-w-[150px] xl:min-w-0 text-center px-2.5 sm:px-3 text-[11px] sm:text-[13px] 2xl:text-[calc(34*var(--u))] font-bold uppercase tracking-[0.02em] transition-colors whitespace-nowrap ${
@@ -277,7 +283,9 @@ export default function LumaSeriesCompareSection({ currentProductId = 'luma-go' 
                       prod.id === currentProductId ||
                       prod.id === (currentProductId || '').toLowerCase().replace(/_/g, '-') ||
                       prod.name.toLowerCase() === (currentProductId || '').toLowerCase();
-                    return (
+                    if (seriesProducts.length === 0) return null;
+
+  return (
                       <td
                         key={prod.id}
                         className={`w-[135px] sm:w-[150px] xl:w-[13.6%] min-w-[135px] sm:min-w-[150px] xl:min-w-0 py-3 sm:py-3.5 2xl:py-[calc(28*var(--u))] px-2.5 sm:px-3 text-[10.5px] sm:text-[12px] 2xl:text-[calc(28*var(--u))] tracking-[0.02em] leading-snug uppercase ${

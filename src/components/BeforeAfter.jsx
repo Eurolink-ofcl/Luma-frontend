@@ -90,6 +90,8 @@ export default function BeforeAfter({ variant = 'home', data }) {
     setSliderPos((x / rect.width) * 100);
   };
 
+  if (!data) return null;
+
   return (
     <section
       id={isReview ? 'real-sessions' : 'reviews'}

@@ -298,6 +298,8 @@ export default function RealStoryGallerySection({ data }) {
   const isAtStart = activeSlide === 0;
   const isAtEnd = activeSlide === totalSlides - 1;
 
+  if (!data) return null;
+
   return (
     <section
       id="real-story"

@@ -1,78 +1,12 @@
 import React from 'react';
 
-const defaultSafetyCards = [
-  {
-    icon: '/assets/about/safety-fda-icon.png',
-    title: 'FDA-CLEARED',
-    body: 'Every LUMA panel is registered as an FDA-cleared Class II medical device for at-home use',
-  },
-  {
-    icon: '/assets/about/safety-uv-icon.png',
-    title: 'NO UV EMISSION',
-    body: 'LUMA emits only red and near-infrared wavelengths zero UV, zero burn risk, safe for daily skin exposure',
-  },
-  {
-    icon: '/assets/about/safety-emf-icon.png',
-    title: 'EMF-SHIELDED DRIVERS',
-    body: 'Internal drivers are shielded to keep electromagnetic emissions well below international safety limits',
-  },
-];
-
-const defaultSpecRows = [
-  {
-    label: 'WAVELENGTHS',
-    value: '660NM (RED) & 850NM (NEAR-INFRARED), DUAL-CHIP LEDS',
-  },
-  {
-    label: 'IRRADIANCE',
-    value: 'UP TO 100 MW/CM² AT 6 INCHES, MEASURED AT FULL POWER',
-  },
-  {
-    label: 'CERTIFICATION',
-    value: 'FDA-CLEARED, CE MARKED, ROHS COMPLIANT',
-  },
-  {
-    label: 'SESSION TIMER',
-    value: 'BUILT-IN TOUCH PANEL, 10 / 15 / 20-MINUTE PRESETS',
-  },
-  {
-    label: 'COOLING',
-    value: 'SILENT FANLESS HEAT-SINK DESIGN, SAFE FOR CONTINUOUS DAILY USE',
-  },
-  {
-    label: 'POWER',
-    value: 'STANDARD WALL OUTLET, NO SPECIAL WIRING REQUIRED',
-  },
-  {
-    label: 'WARRANTY',
-    value: '3-YEAR MANUFACTURER WARRANTY ON ALL DEVICES',
-  },
-];
-
 export default function AboutSafetyTechSection({ data }) {
-  const eyebrow = data?.eyebrow || 'BUILT TO STANDARD';
-  const heading = data?.heading || 'SAFETY & TECH';
+  if (!data) return null;
 
-  // Guarantee that cards always have valid icons even if dynamic CMS returned records without icons
-  const cards = defaultSafetyCards.map((defaultCard, idx) => {
-    const custom = data?.cards?.[idx];
-    return {
-      ...defaultCard,
-      title: custom?.title || defaultCard.title,
-      body: custom?.body || defaultCard.body,
-      icon: custom?.icon || defaultCard.icon,
-    };
-  });
-
-  // Guarantee that all 7 rows from the PSD specifications are always displayed
-  const specRows = defaultSpecRows.map((defaultRow, idx) => {
-    const custom = data?.specRows?.[idx];
-    return {
-      ...defaultRow,
-      label: custom?.label || defaultRow.label,
-      value: custom?.value || defaultRow.value,
-    };
-  });
+  const eyebrow = data.eyebrow || '';
+  const heading = data.heading || '';
+  const cards = Array.isArray(data.cards) ? data.cards : [];
+  const specRows = Array.isArray(data.specRows) ? data.specRows : [];
 
   return (
     <section
